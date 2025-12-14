@@ -1,0 +1,544 @@
+/* --- Variáveis de Cores (Cores baseadas nas imagens) --- */
+:root {
+    --color-roxo-escuro: #58164b;
+    --color-roxo-claro: #863777;
+    --color-laranja-secundario: #ff914d;
+    --color-amarelo-secundario: #ffc93c;
+    --color-verde-secundario: #a8ce5c;
+    --color-rosa-blog: #f5a8c9;
+    --color-vermelho-delivery: #eb4f6c;
+    --color-text-dark: #333;
+    --color-text-light: #fff;
+    --color-text-blog-pink: #d90069;
+}
+
+/* --- Base Reset e Tipografia --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: #ffffff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+h2 {
+    font-weight: 700;
+}
+
+/* --- Estilos de Botões --- */
+.btn-primary-roxo, .btn-primary-roxo-outline, .btn-amarelo, .btn-nav-delivery, .btn-nav-franquia {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 0.95em;
+}
+
+.btn-primary-roxo {
+    background-color: var(--color-roxo-escuro);
+    color: var(--color-text-light);
+    border-color: var(--color-roxo-escuro);
+}
+
+.btn-primary-roxo-outline {
+    background-color: transparent;
+    color: var(--color-roxo-escuro);
+    border-color: var(--color-roxo-escuro);
+}
+
+
+
+/* --- NAV PRINCIPAL (Rodapé da imagem) --- */
+.main-nav-placeholder {
+    background-color: var(--color-roxo-escuro);
+    padding: 15px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-content .logo img {
+    height: 40px; /* Ajuste a altura da logo */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text-light);
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-buttons .btn-nav-delivery {
+    background-color: var(--color-vermelho-delivery);
+    padding: 8px 15px;
+    margin-right: 10px;
+    font-size: 0.8em;
+}
+
+.nav-buttons .btn-nav-franquia {
+    background-color: var(--color-verde-secundario);
+    padding: 8px 15px;
+    font-size: 0.8em;
+}
+
+
+/* --- 1. SEÇÃO NOSSOS PRODUTOS --- */
+.produtos-section {
+    background-color: var(--color-roxo-claro);
+    color: var(--color-text-light);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+    /* Linha decorativa na parte inferior */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 70px), 0 100%); 
+    margin-bottom: -50px;
+}
+
+.produtos-flex {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    min-height: 450px;
+}
+
+.produtos-content {
+    width: 45%;
+    padding-right: 20px;
+}
+
+.produtos-content h2 {
+    font-size: 3em;
+    margin-bottom: 25px;
+}
+
+.produtos-content p {
+    margin-bottom: 35px;
+    font-size: 1.1em;
+}
+
+.produtos-image {
+    width: 55%;
+    min-height: 550px;
+    border-radius: 15px;
+    background-image: url('Ilustração 3D de uma tigela de açaí.jpg'); /* SUBSTITUIR URL */
+    background-size: cover;
+    background-position: right center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    /* Ajuste para mover a imagem para o lado do corte da seção */
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/* --- 2. SEÇÃO BLOG --- */
+.blog-section {
+    padding: 100px 0 60px 0;
+    text-align: center;
+}
+
+.blog-title {
+    font-size: 2.2em;
+    color: var(--color-laranja-secundario);
+    margin-bottom: 5px;
+}
+
+.blog-subtitle {
+    color: #888;
+    margin-bottom: 50px;
+}
+
+.blog-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.blog-card {
+    width: calc(33.33% - 20px);
+    text-align: left;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+    transition: transform 0.3s;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+}
+
+.blog-card .card-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.blog-card .card-content {
+    padding: 20px;
+}
+
+.blog-card h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.blog-card-black-friday .card-content {
+    background-color: var(--color-roxo-escuro);
+    color: var(--color-text-light);
+}
+
+.blog-card-corrida .card-content {
+    background-color: #fcfcfc;
+    color: var(--color-text-dark);
+}
+
+.blog-card-marca .card-content {
+    background-color: var(--color-rosa-blog);
+    color: var(--color-text-blog-pink);
+}
+
+.blog-card-marca h3 {
+    color: var(--color-text-blog-pink);
+}
+
+.card-date {
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.7); /* Cor mais clara para data no card roxo */
+}
+
+.blog-card-corrida .card-date {
+    color: #888;
+}
+
+.blog-card-marca .card-date {
+    color: var(--color-text-blog-pink);
+    opacity: 0.8;
+}
+
+/* --- Placeholder Divisor --- */
+.section-divider {
+    background-color: var(--color-roxo-escuro);
+    color: var(--color-text-light);
+    padding: 25px 0;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+
+/* --- 3. SEÇÃO NOSSO AÇAÍ DO SEU JEITO! --- */
+
+/* Estilo do Título "NOSSO AÇAÍ..." */
+.acai-header {
+    background-color: var(--color-amarelo-secundario);
+    position: relative;
+    padding: 30px 0;
+    margin-bottom: 40px;
+    /* Efeito de onda no topo */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+}
+
+.acai-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.acai-header .acai-image img {
+    width: 180px;
+    height: auto;
+    margin-right: 50px;
+    filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.3));
+}
+
+.acai-header h1 {
+    font-size: 4em;
+    font-weight: 900;
+    color: var(--color-laranja-secundario);
+    line-height: 1;
+}
+
+/* Nossa História */
+.history-story-wrapper {
+    background-color: #f7f7f7; /* Fundo mais claro para separar */
+    padding: 0 0 40px 0;
+}
+
+.history-grid {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.history-story-text {
+    width: 50%;
+    padding: 40px 0;
+}
+
+.history-title {
+    color: var(--color-roxo-escuro);
+    font-size: 2em;
+    margin-bottom: 25px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.history-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-amarelo-secundario);
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 10px;
+}
+
+.history-story-text p {
+    margin-bottom: 30px;
+}
+
+.history-image {
+    width: 50%;
+}
+
+.history-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Cards de Atributos */
+.attributes-grid-wrapper {
+    padding: 50px 0;
+}
+
+.attributes-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.attribute-card {
+    width: 25%;
+    min-height: 200px;
+    border-radius: 10px;
+    padding: 20px;
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.attribute-card i {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.attribute-card h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.card-roxo { background-color: var(--color-roxo-escuro); }
+.card-laranja { background-color: var(--color-laranja-secundario); }
+.card-amarelo { background-color: var(--color-amarelo-secundario); }
+.card-verde { background-color: var(--color-verde-secundario); }
+
+
+/* --- 4. SEÇÃO VANTAGENS DA FRANQUIA --- */
+.franchise-section {
+    background-color: var(--color-laranja-secundario);
+    padding: 80px 0 100px 0;
+    position: relative;
+    /* Efeito de onda na parte inferior */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%); 
+    margin-bottom: -50px; /* Para 'grudar' no rodapé */
+}
+
+.franchise-grid {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.franchise-image {
+    width: 45%;
+}
+
+.franchise-image img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    /* Fundo da imagem */
+    background-color: var(--color-roxo-escuro); 
+    padding: 10px;
+}
+
+.franchise-content {
+    width: 55%;
+    padding-right: 50px;
+}
+
+.franchise-title {
+    color: var(--color-roxo-escuro);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.franchise-content p {
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* --- 5. RODAPÉ --- */
+.main-footer {
+    background-color: var(--color-roxo-escuro);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* ===============================
+   RESPONSIVO COMPLETO - MOBILE
+================================ */
+@media (max-width: 576px) {
+
+    /* CONTAINER */
+    .container {
+        padding: 0 20px;
+    }
+
+    /* NAV */
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    /* PRODUTOS */
+    .produtos-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .produtos-content,
+    .produtos-image {
+        width: 100%;
+    }
+
+    .produtos-image {
+        position: relative;
+        min-height: 280px;
+        margin-top: 30px;
+        transform: none;
+        top: auto;
+        right: auto;
+        border-radius: 15px;
+    }
+
+    /* BLOG */
+    .blog-grid {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .blog-card {
+        width: 100%;
+    }
+
+    /* HISTÓRIA */
+    .history-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .history-story-text,
+    .history-image {
+        width: 100%;
+    }
+
+    .history-title {
+        padding-left: 0;
+    }
+
+    .history-title::before {
+        display: none;
+    }
+
+    /* ATRIBUTOS */
+    .attributes-grid {
+        flex-direction: column;
+    }
+
+    .attribute-card {
+        width: 100%;
+    }
+
+    /* FRANQUIA */
+    .franchise-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .franchise-image,
+    .franchise-content {
+        width: 100%;
+        padding: 0;
+    }
+
+    .franchise-title {
+        font-size: 2em;
+    }
+
+    /* FOOTER */
+    .main-footer {
+        font-size: 0.9em;
+    }
+}

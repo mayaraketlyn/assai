@@ -1,0 +1,351 @@
+/*
+ * =======================================================
+ * FOLHA DE ESTILOS PRINCIPAL
+ * =======================================================
+ */
+
+/*
+ * ----------------------------------------
+ * 1. VARIÁVEIS DE CORES E FONTES
+ * ----------------------------------------
+ */
+:root {
+    /* Layout Geral (Cores principais do tema roxo/verde) */
+    --color-primary-purple: #8a2be2;      /* Roxo principal, links/sucos */
+    --color-highlight-green: #a9d14f;     /* Verde vibrante (destaque, botões) */
+    --color-dark-bg: #5d175d;             /* Roxo escuro para a seção de franquia */
+    --color-light-bg: #f7f7f7;            /* Fundo leve da seção de cabeçalho */
+    --color-dark-text: #333333;           /* Cor do texto principal */
+    
+    /* Cores da Navegação e Ações (NAV) */
+    --color-roxo-escuro: #58164b;         /* Fundo da barra de navegação */
+    --color-texto-light: #f0f0f0;         /* Cor do texto na nav bar */
+    --color-vermelho-delivery: #eb4f6c;   /* Cor de destaque Delivery */
+
+    /* Cores dos Cards de Produto */
+    --card-acai-color: #ff6347; 
+    --card-sorvetes-color: #800080;
+    --card-lanches-color: #ffb847; 
+    --card-crepes-color: #006400;
+
+    --font-primary: 'Arial', sans-serif;
+}
+
+/*
+ * ----------------------------------------
+ * 2. RESET E ESTILOS GLOBAIS
+ * ----------------------------------------
+ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-dark-text);
+    line-height: 1.6;
+    background-color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary-purple);
+}
+
+/*
+ * ----------------------------------------
+ * 3. NAV PRINCIPAL (Barra de Navegação)
+ * ----------------------------------------
+ */
+.main-nav-placeholder {
+    background-color: var(--color-roxo-escuro);
+    padding: 15px 0;
+}
+
+.nav-content {
+    /* Garante a largura máxima e centralização */
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 10%;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-content .logo img {
+    height: 40px; 
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--color-texto-light);
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-buttons .btn-nav-delivery, .nav-buttons .btn-nav-franquia {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 0.8em;
+    border-radius: 50px;
+    font-weight: bold;
+    color: white; /* Cor do texto padrão para botões de destaque */
+}
+
+.nav-buttons .btn-nav-delivery {
+    background-color: var(--color-vermelho-delivery);
+    margin-right: 10px;
+}
+
+.nav-buttons .btn-nav-franquia {
+    background-color: var(--color-highlight-green);
+    color: var(--color-dark-bg); /* Cor escura para melhor contraste no fundo verde */
+}
+
+/*
+ * ----------------------------------------
+ * 4. SEÇÃO DE CABEÇALHO (Introdução / Banner)
+ * ----------------------------------------
+ */
+.header-section {
+    padding: 60px 10%;
+    background-color: var(--color-light-bg);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.header-content {
+    flex: 1;
+}
+
+.header-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: var(--color-dark-text);
+}
+
+.header-content h1 span {
+    color: var(--color-highlight-green);
+}
+
+.header-section img {
+    width: 45%;
+    max-width: 550px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/*
+ * ----------------------------------------
+ * 5. SEÇÃO DE PRODUTOS (Grid)
+ * ----------------------------------------
+ */
+.products-section {
+    padding: 80px 10%;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.products-section h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: var(--color-dark-text);
+}
+
+.products-section p {
+    margin-bottom: 40px;
+    font-style: italic;
+    color:white;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    padding: 25px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    min-height: 150px; 
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+}
+
+.btn-ver-mais {
+    background: none;
+    border: 2px solid white;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-ver-mais:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Cores dos Cards (Usando variáveis) */
+.card-acai { background-color: var(--card-acai-color); } 
+.card-sobremesas { background-color: var(--color-highlight-green); }
+.card-sorvetes { background-color: var(--card-sorvetes-color); }
+.card-sucos { background-color: var(--color-primary-purple); }
+.card-lanches { background-color: var(--card-lanches-color); }
+.card-crepes { background-color: var(--card-crepes-color); }
+
+/*
+ * ----------------------------------------
+ * 6. SEÇÃO DE FRANQUIA (Destaque)
+ * ----------------------------------------
+ */
+.franchise-section {
+    background-color: var(--color-dark-bg);
+    color: white;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.franchise-section img {
+    width: 40%;
+    min-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: brightness(0.8);
+}
+
+.franchise-content {
+    width: 60%;
+}
+
+.franchise-content h2 {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.franchise-content p {
+    margin-bottom: 20px;
+}
+
+.btn-franquia {
+    background-color: white;
+    color: var(--color-dark-bg);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.btn-franquia:hover {
+    background-color: var(--color-highlight-green);
+    color: white;
+}
+
+/*
+ * ----------------------------------------
+ * 7. RODAPÉ
+ * ----------------------------------------
+ */
+footer {
+    background-color: #333;
+    color: #eee;
+    padding: 20px 10%;
+    text-align: center;
+}
+
+footer nav a {
+    color: #eee;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+footer nav a:hover {
+    color: var(--color-highlight-green);
+}
+
+/*
+ * ----------------------------------------
+ * 8. RESPONSIVIDADE
+ * ----------------------------------------
+ */
+@media (max-width: 992px) {
+    /* Adaptação do NAV para tablets */
+    .nav-content {
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+    
+    .nav-content .logo, .nav-buttons {
+        margin-bottom: 15px; 
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+    /* Adaptação do Grid de Produtos */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Adaptação das seções principais (empilhamento) */
+    .header-section, .franchise-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+    }
+
+    .header-section img, .franchise-section img {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .franchise-content {
+        width: 100%;
+    }
+    /* Adaptação do Grid de Produtos para uma coluna */
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}

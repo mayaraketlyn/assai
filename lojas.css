@@ -1,0 +1,284 @@
+/* --- Variáveis de Cores --- */
+:root {
+    --color-roxo-escuro: #58164b; /* Roxo principal */
+    --color-fundo-dark: #1e1e1e; /* Fundo principal escuro */
+    --color-card-dark: #2c2c2c; /* Fundo dos cards das lojas */
+    --color-texto-light: #f0f0f0; /* Cor primária do texto */
+    --color-texto-secundario: #aaa; /* Cor do texto secundário (endereço) */
+    --color-placeholder: #666; /* Cor do placeholder/input */
+    --color-disponivel: #a8ce5c; /* Verde para 'disponível' e botão de franqueado */
+    --color-indisponivel: #eb4f6c; /* Vermelho para 'indisponível' e delivery */
+    --color-amarelo: #ffc93c; /* Amarelo (Logo, etc) */
+}
+
+/* --- Base Reset e Tipografia --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-fundo-dark);
+    color: var(--color-texto-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* --- HEADER (Topo da Imagem) --- */
+.header-lojas {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-card-dark);
+}
+
+.header-content {
+    display: flex;
+    justify-content: flex-end; /* Alinha links à direita */
+    align-items: center;
+}
+
+.header-link {
+    color: var(--color-texto-light);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.header-link i {
+    margin-right: 5px;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.delivery-search-section {
+    padding: 50px 0 80px 0;
+    text-align: center;
+}
+
+.logo-central img {
+    height: 70px; /* Ajuste o tamanho da logo */
+    margin-bottom: 30px;
+}
+
+/* Título e Tagline */
+.search-tagline {
+    font-size: 1.2em;
+    color: var(--color-texto-light);
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.search-tagline i {
+    color: var(--color-roxo-escuro);
+    margin-right: 8px;
+}
+
+/* Campo de Busca */
+.search-form-group {
+    display: flex;
+    align-items: center;
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--color-card-dark);
+    border-radius: 5px;
+    overflow: hidden;
+    height: 50px;
+}
+
+.search-form-group input[type="text"] {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 0 15px;
+    color: var(--color-texto-light);
+    font-size: 1em;
+    height: 100%;
+}
+
+.search-form-group input[type="text"]::placeholder {
+    color: var(--color-placeholder);
+}
+
+.search-form-group button {
+    background-color: var(--color-roxo-escuro);
+    color: var(--color-texto-light);
+    border: none;
+    padding: 0 20px;
+    height: 100%;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.2s;
+}
+
+.toggle-open {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+    color: var(--color-texto-light);
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.toggle-open label {
+    margin-left: 8px;
+    font-weight: 500;
+}
+
+.toggle-open input[type="checkbox"] {
+    /* Estilização básica do checkbox */
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-roxo-escuro);
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--color-card-dark);
+    max-width: 90%;
+    margin: 40px auto;
+}
+
+/* --- LISTAGEM DE LOJAS --- */
+.lojas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+    gap: 20px;
+    text-align: left;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.loja-card {
+    background-color: var(--color-card-dark);
+    padding: 25px;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.loja-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.loja-cidade {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-texto-light);
+    margin-bottom: 5px;
+}
+
+.loja-endereco {
+    color: var(--color-texto-secundario);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.loja-status {
+    margin-bottom: 15px;
+}
+
+.status-badge {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.status-badge i {
+    margin-right: 5px;
+}
+
+.status-available {
+    color: var(--color-disponivel);
+}
+
+.status-unavailable {
+    color: var(--color-indisponivel);
+}
+
+.loja-horario {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.loja-horario.aberto {
+    background-color: var(--color-disponivel);
+    color: var(--color-fundo-dark);
+}
+
+.loja-horario.fechado {
+    background-color: var(--color-indisponivel);
+    color: var(--color-texto-light);
+}
+
+/* Estilos para cards sem horário (como Alvares Machado) */
+.loja-card:nth-child(4) .loja-status {
+    margin-bottom: 0; /* Ajusta espaçamento se não houver horário */
+} 
+
+
+/* --- Variáveis de Cores --- */ :root { --color-roxo-escuro: #58164b; /* Roxo principal */ --color-fundo-dark: #1e1e1e; /* Fundo principal escuro */ --color-card-dark: #2c2c2c; /* Fundo dos cards das lojas */ --color-texto-light: #f0f0f0; /* Cor primária do texto */ --color-texto-secundario: #aaa; /* Cor do texto secundário (endereço) */ --color-placeholder: #666; /* Cor do placeholder/input */ --color-disponivel: #a8ce5c; /* Verde para 'disponível' e botão de franqueado */ --color-indisponivel: #eb4f6c; /* Vermelho para 'indisponível' e delivery */ --color-amarelo: #ffc93c; /* Amarelo (Logo, etc) */ } /* --- Base Reset e Tipografia --- */ * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: 'Poppins', sans-serif; line-height: 1.6; background-color: var(--color-fundo-dark); color: var(--color-texto-light); } .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; } /* --- HEADER (Topo da Imagem) --- */ .header-lojas { padding: 20px 0; border-bottom: 1px solid var(--color-card-dark); } .header-content { display: flex; justify-content: flex-end; /* Alinha links à direita */ align-items: center; } .header-link { color: var(--color-texto-light); text-decoration: none; margin-left: 25px; font-size: 0.9em; font-weight: 500; transition: color 0.2s; } .header-link i { margin-right: 5px; } /* --- CONTEÚDO PRINCIPAL --- */ .delivery-search-section { padding: 50px 0 80px 0; text-align: center; } .logo-central img { height: 70px; /* Ajuste o tamanho da logo */ margin-bottom: 30px; } /* Título e Tagline */ .search-tagline { font-size: 1.2em; color: var(--color-texto-light); margin-bottom: 25px; font-weight: 500; } .search-tagline i { color: var(--color-roxo-escuro); margin-right: 8px; } /* Campo de Busca */ .search-form-group { display: flex; align-items: center; max-width: 700px; margin: 0 auto; background-color: var(--color-card-dark); border-radius: 5px; overflow: hidden; height: 50px; } .search-form-group input[type="text"] { flex-grow: 1; border: none; background: transparent; padding: 0 15px; color: var(--color-texto-light); font-size: 1em; height: 100%; } .search-form-group input[type="text"]::placeholder { color: var(--color-placeholder); } .search-form-group button { background-color: var(--color-roxo-escuro); color: var(--color-texto-light); border: none; padding: 0 20px; height: 100%; cursor: pointer; font-size: 1.1em; transition: background-color 0.2s; } .toggle-open { display: flex; align-items: center; margin-left: 20px; color: var(--color-texto-light); font-size: 0.9em; cursor: pointer; } .toggle-open label { margin-left: 8px; font-weight: 500; } .toggle-open input[type="checkbox"] { /* Estilização básica do checkbox */ width: 16px; height: 16px; accent-color: var(--color-roxo-escuro); } .divider { border: 0; height: 1px; background-color: var(--color-card-dark); max-width: 90%; margin: 40px auto; } /* --- LISTAGEM DE LOJAS --- */ .lojas-grid { display: grid; grid-template-columns: repeat(3, 1fr); /* 3 colunas */ gap: 20px; text-align: left; max-width: 1000px; margin: 0 auto; } .loja-card { background-color: var(--color-card-dark); padding: 25px; border-radius: 8px; transition: transform 0.2s; } .loja-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); } .loja-cidade { font-size: 1.2em; font-weight: 600; color: var(--color-texto-light); margin-bottom: 5px; } .loja-endereco { color: var(--color-texto-secundario); font-size: 0.9em; margin-bottom: 15px; } .loja-status { margin-bottom: 15px; } .status-badge { display: block; font-size: 0.9em; font-weight: 500; margin-bottom: 5px; } .status-badge i { margin-right: 5px; } .status-available { color: var(--color-disponivel); } .status-unavailable { color: var(--color-indisponivel); } .loja-horario { display: inline-block; padding: 5px 10px; border-radius: 5px; font-size: 0.85em; font-weight: 600; } .loja-horario.aberto { background-color: var(--color-disponivel); color: var(--color-fundo-dark); } .loja-horario.fechado { background-color: var(--color-indisponivel); color: var(--color-texto-light); } /* Estilos para cards sem horário (como Alvares Machado) */ .loja-card:nth-child(4) .loja-status { margin-bottom: 0; /* Ajusta espaçamento se não houver horário */ }/* --- Variáveis de Cores --- */ :root { --color-roxo-escuro: #58164b; /* Roxo principal */ --color-fundo-dark: #1e1e1e; /* Fundo principal escuro */ --color-card-dark: #2c2c2c; /* Fundo dos cards das lojas */ --color-texto-light: #f0f0f0; /* Cor primária do texto */ --color-texto-secundario: #aaa; /* Cor do texto secundário (endereço) */ --color-placeholder: #666; /* Cor do placeholder/input */ --color-disponivel: #a8ce5c; /* Verde para 'disponível' e botão de franqueado */ --color-indisponivel: #eb4f6c; /* Vermelho para 'indisponível' e delivery */ --color-amarelo: #ffc93c; /* Amarelo (Logo, etc) */ } /* --- Base Reset e Tipografia --- */ * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: 'Poppins', sans-serif; line-height: 1.6; background-color: var(--color-fundo-dark); color: var(--color-texto-light); } .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; } /* --- HEADER (Topo da Imagem) --- */ .header-lojas { padding: 20px 0; border-bottom: 1px solid var(--color-card-dark); } .header-content { display: flex; justify-content: flex-end; /* Alinha links à direita */ align-items: center; } .header-link { color: var(--color-texto-light); text-decoration: none; margin-left: 25px; font-size: 0.9em; font-weight: 500; transition: color 0.2s; } .header-link i { margin-right: 5px; } /* --- CONTEÚDO PRINCIPAL --- */ .delivery-search-section { padding: 50px 0 80px 0; text-align: center; } .logo-central img { height: 70px; /* Ajuste o tamanho da logo */ margin-bottom: 30px; } /* Título e Tagline */ .search-tagline { font-size: 1.2em; color: var(--color-texto-light); margin-bottom: 25px; font-weight: 500; } .search-tagline i { color: var(--color-roxo-escuro); margin-right: 8px; } /* Campo de Busca */ .search-form-group { display: flex; align-items: center; max-width: 700px; margin: 0 auto; background-color: var(--color-card-dark); border-radius: 5px; overflow: hidden; height: 50px; } .search-form-group input[type="text"] { flex-grow: 1; border: none; background: transparent; padding: 0 15px; color: var(--color-texto-light); font-size: 1em; height: 100%; } .search-form-group input[type="text"]::placeholder { color: var(--color-placeholder); } .search-form-group button { background-color: var(--color-roxo-escuro); color: var(--color-texto-light); border: none; padding: 0 20px; height: 100%; cursor: pointer; font-size: 1.1em; transition: background-color 0.2s; } .toggle-open { display: flex; align-items: center; margin-left: 20px; color: var(--color-texto-light); font-size: 0.9em; cursor: pointer; } .toggle-open label { margin-left: 8px; font-weight: 500; } .toggle-open input[type="checkbox"] { /* Estilização básica do checkbox */ width: 16px; height: 16px; accent-color: var(--color-roxo-escuro); } .divider { border: 0; height: 1px; background-color: var(--color-card-dark); max-width: 90%; margin: 40px auto; } /* --- LISTAGEM DE LOJAS --- */ .lojas-grid { display: grid; grid-template-columns: repeat(3, 1fr); /* 3 colunas */ gap: 20px; text-align: left; max-width: 1000px; margin: 0 auto; } .loja-card { background-color: var(--color-card-dark); padding: 25px; border-radius: 8px; transition: transform 0.2s; } .loja-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); } .loja-cidade { font-size: 1.2em; font-weight: 600; color: var(--color-texto-light); margin-bottom: 5px; } .loja-endereco { color: var(--color-texto-secundario); font-size: 0.9em; margin-bottom: 15px; } .loja-status { margin-bottom: 15px; } .status-badge { display: block; font-size: 0.9em; font-weight: 500; margin-bottom: 5px; } .status-badge i { margin-right: 5px; } .status-available { color: var(--color-disponivel); } .status-unavailable { color: var(--color-indisponivel); } .loja-horario { display: inline-block; padding: 5px 10px; border-radius: 5px; font-size: 0.85em; font-weight: 600; } .loja-horario.aberto { background-color: var(--color-disponivel); color: var(--color-fundo-dark); } .loja-horario.fechado { background-color: var(--color-indisponivel); color: var(--color-texto-light); } /* Estilos para cards sem horário (como Alvares Machado) */ .loja-card:nth-child(4) .loja-status { margin-bottom: 0; /* Ajusta espaçamento se não houver horário */ }
+@media (max-width: 576px) {
+
+    body {
+        font-size: 0.95em;
+    }
+
+    /* LOGO */
+    .logo-central img {
+        height: 55px;
+    }
+
+    /* TEXTO */
+    .search-tagline {
+        font-size: 1em;
+        padding: 0 10px;
+    }
+
+    /* BUSCA */
+    .search-form-group {
+        border-radius: 8px;
+    }
+
+    .search-form-group input[type="text"] {
+        font-size: 0.95em;
+    }
+
+    /* GRID LOJAS */
+    .lojas-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .loja-card {
+        padding: 20px;
+    }
+
+    .loja-cidade {
+        font-size: 1.1em;
+    }
+
+    .loja-endereco {
+        font-size: 0.85em;
+    }
+
+    .status-badge {
+        font-size: 0.85em;
+    }
+
+    .loja-horario {
+        font-size: 0.8em;
+        padding: 6px 10px;
+    }
+}
